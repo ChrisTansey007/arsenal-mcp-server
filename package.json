@@ -1,0 +1,71 @@
+{
+  "name": "arsenal-mcp-server",
+  "version": "0.1.0",
+  "description": "Arsenal MCP Server - Expose Arsenal content (memories, rules, prompts, workflows, scripts) over MCP",
+  "type": "module",
+  "main": "dist/main.js",
+  "bin": {
+    "arsenal-mcp": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx --watch src/main.ts",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "type-check": "tsc --noEmit",
+    "validate-schemas": "tsx scripts/validate-schemas.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "arsenal",
+    "assistant",
+    "ai",
+    "prompts",
+    "workflows",
+    "context-management"
+  ],
+  "author": "Arsenal Ecosystem",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arsenal-ecosystem/arsenal-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arsenal-ecosystem/arsenal-mcp-server/issues"
+  },
+  "homepage": "https://github.com/arsenal-ecosystem/arsenal-mcp-server#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "better-sqlite3": "^11.5.0",
+    "chokidar": "^4.0.1",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "lru-cache": "^11.0.1",
+    "pino": "^9.5.0",
+    "yaml": "^2.6.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.8.6",
+    "@typescript-eslint/eslint-plugin": "^8.12.2",
+    "@typescript-eslint/parser": "^8.12.2",
+    "@vitest/coverage-v8": "^2.1.4",
+    "ajv": "^8.17.1",
+    "eslint": "^9.13.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}
